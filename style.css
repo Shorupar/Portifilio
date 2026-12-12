@@ -39,4 +39,27 @@ figcaption{padding:1rem;font-size:.95rem}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;place-items:center;cursor:zoom-out}
 #lightbox.open{display:grid}#lightbox img{max-width:92vw;max-height:92vh}
 footer{text-align:center;padding:2rem;color:#6e7681;border-top:1px solid #21262d}
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(56,189,248,.3)}50%{box-shadow:0 0 80px rgba(139,92,246,.5)}}
+@keyframes gradient{to{background-position:200% center}}
+.hero>div:first-child>*{opacity:0;animation:fadeUp .8s ease forwards}
+.hero>div:first-child>*:nth-child(2){animation-delay:.15s}
+.hero>div:first-child>*:nth-child(3){animation-delay:.3s}
+.hero>div:first-child>*:nth-child(4){animation-delay:.45s}
+.hero>div:first-child>*:nth-child(5){animation-delay:.6s}
+h1{background:linear-gradient(90deg,#fff,#38bdf8,#8b5cf6,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .8s ease .15s forwards,gradient 6s linear infinite!important}
+.avatar{animation:float 5s ease-in-out infinite,glow 5s ease-in-out infinite}
+.nav{animation:fadeUp .6s ease}
+nav a{position:relative}
+nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:#38bdf8;transition:width .25s}
+nav a:hover::after{width:100%}
+.btn{transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(56,189,248,.35)}
+.card:hover{box-shadow:0 10px 30px rgba(56,189,248,.15)}
+.card .link{transition:transform .25s}.card:hover .link{transform:translateX(6px)}
+figure{transition:.3s}figure:hover{transform:translateY(-4px);border-color:#38bdf8}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.hero>div:first-child>*{opacity:1!important;transform:none!important}}
 @media(max-width:800px){nav{display:none}.hero{flex-direction:column-reverse;text-align:center;padding-top:3rem}.btns{justify-content:center}.avatar{width:180px;height:180px;font-size:3.5rem}}

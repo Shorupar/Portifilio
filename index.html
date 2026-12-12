@@ -92,6 +92,12 @@
 <div id="lightbox" onclick="this.classList.remove('open')"><img alt=""></div>
 <footer>© 2026 Shorupa Rai</footer>
 <script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('show');io.unobserve(t);
+  t.addEventListener('transitionend',()=>{t.classList.remove('reveal','show');t.style.transitionDelay='';},{once:true});}}),{threshold:.15});
+document.querySelectorAll('section:not(.hero) .title, section:not(.hero) > p, .card, .item, figure, .contact').forEach(el=>{
+  const sib=[...el.parentElement.children].indexOf(el);
+  el.classList.add('reveal');el.style.transitionDelay=(el.matches('.card,figure,.item')?sib*0.08:0)+'s';io.observe(el);
+});
 document.querySelectorAll('.gallery img').forEach(i=>i.onclick=()=>{const l=document.getElementById('lightbox');l.querySelector('img').src=i.src;l.classList.add('open');});
 </script>
 </body>
